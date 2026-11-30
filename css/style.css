@@ -367,3 +367,230 @@ body {
     margin-top: 5px;
     object-fit: contain;
 }
+/* Game Info Content */
+.game-info-content {
+    position: absolute;
+    z-index: 2;
+    top: 17%;
+    left: 15%;
+    width: 70%;
+    height: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fecaa4;
+    font-family: Georgia, serif;
+}
+
+.game-info-title {
+    margin: 0 0 22px;
+    font-size: 22px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.game-clocks {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.game-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.clock-time {
+    font-size: 23px;
+}
+
+.clock-label {
+    font-size: 14px;
+}
+
+.game-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 28px;
+}
+
+.game-detail {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+}
+/* Settings Modal */
+.settings-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-modal.hidden {
+    display: none;
+}
+
+.settings-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(8, 5, 8, 0.45);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.settings-panel {
+    position: relative;
+    z-index: 1;
+
+    width: min(710px, 90vw);
+    padding: 35px 50px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(18, 8, 15, 0.88),
+        rgba(38, 14, 25, 0.75)
+    );
+
+    border: 1px solid #ab5b3f;
+    color: #fecaa4;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.settings-panel h2 {
+    margin: 0 0 30px;
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.settings-panel h3 {
+    margin: 0 0 20px;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.time-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.time-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 14px 22px;
+
+    border: 1px solid #ab5b3f;
+    background: rgba(20, 8, 17, 0.65);
+
+    color: #fecaa4;
+    font: 22px Georgia, serif;
+    cursor: pointer;
+}
+
+.time-option:hover,
+.time-option.selected {
+    border-color: #fecaa4;
+    background: rgba(171, 91, 63, 0.25);
+}
+
+#close-settings {
+    margin-top: 30px;
+    padding: 10px 35px;
+
+    border: 1px solid #ab5b3f;
+    background: transparent;
+
+    color: #fecaa4;
+    font: 20px Georgia, serif;
+    cursor: pointer;
+}
+
+#close-settings:hover {
+    border-color: #fecaa4;
+}
+/* Chess Board */
+.chess-board {
+    position: absolute;
+    z-index: 1;
+
+    inset: 0;
+
+}
+/* Chess Pieces */
+.pieces-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.chess-piece {
+    position: absolute;
+    display: block;
+    object-fit: contain;
+    transform: translate(-50%, -100%);
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.chess-piece.selected {
+    filter:
+        drop-shadow(0 0 7px #ffd27a)
+        drop-shadow(0 0 16px #ff9b36);
+}
+/* Possible Moves */
+.moves-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.move-marker {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        #fff1b8 0%,
+        #ffc46b 25%,
+        #ed8738 55%,
+        rgba(180, 65, 20, 0) 100%
+    );
+
+    box-shadow:
+        0 0 10px 3px rgba(255, 164, 65, 0.75),
+        0 0 22px 7px rgba(230, 92, 25, 0.35);
+
+    animation: emberPulse 2s ease-in-out infinite;
+}
+
+@keyframes emberPulse {
+    0%, 100% {
+        opacity: 0.75;
+        filter: brightness(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(1.25);
+    }
+}

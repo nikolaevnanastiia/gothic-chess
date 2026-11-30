@@ -37,6 +37,7 @@
             </nav>
         </section>
         <section id="game-screen" class="hidden">
+            <div id="chess-board" class="chess-board" aria-label="Chess board"></div>
             <div class="game-sidebar">
                 <div class="game-banner">
                     <div class="game-banner-shade"></div>
@@ -51,10 +52,65 @@
                 <div class="game-info-panel">
                     <div class="game-info-shade"></div>
                     <img src="./assets/ui/game-info-frame.png" alt="" class="game-info-frame">
+                    <div class="game-info-content">
+                        <h2 class="game-info-title">Game Info</h2>
+
+                        <div class="game-clocks">
+                            <div class="game-clock">
+                                <span class="clock-time" id="black-time">20:00</span>
+                                <span class="clock-label">Black</span>
+                            </div>
+
+                            <div class="game-clock">
+                                <span class="clock-time" id="white-time">20:00</span>
+                                <span class="clock-label">White</span>
+                            </div>
+                        </div>
+
+                        <div class="game-details">
+                            <div class="game-detail">
+                                <span>Move</span>
+                                <span id="move-count">01</span>
+                            </div>
+
+                            <div class="game-detail">
+                                <span>Turn</span>
+                                <span id="current-turn">White</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
+    <div id="settings-modal" class="settings-modal hidden">
+        <div class="settings-overlay"></div>
+
+        <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+
+            <h2 id="settings-title">Settings</h2>
+            <h3>Time Control</h3>
+
+            <div class="time-options">
+                <button type="button" class="time-option" data-time="300">
+                    <span>Blitz</span>
+                    <span>5 min</span>
+                </button>
+
+                <button type="button" class="time-option selected" data-time="1200">
+                    <span>Rapid</span>
+                    <span>20 min</span>
+                </button>
+
+                <button type="button" class="time-option" data-time="0">
+                    <span>Unlimited</span>
+                    <span>∞</span>
+                </button>
+            </div>
+
+            <button type="button" id="close-settings">Back</button>
+        </div>
+    </div>
     <div id="screen-fade"></div>
     <section id="loading-screen" class="hidden">
         <div class="loading-content">
@@ -70,6 +126,7 @@
     </section>
 
     <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/board.js"></script>
 </body>
 
 </html>

@@ -37,7 +37,7 @@ playComputerButton.addEventListener('click', () => {
                 }
             }, 120);
         }, 4000);
-                // Начинаем затухание заставки
+        // Начинаем затухание заставки
         setTimeout(() => {
             loadingScreen.classList.remove('visible');
 
@@ -49,9 +49,11 @@ playComputerButton.addEventListener('click', () => {
                 loadingScreen.classList.add('hidden');
 
                 gameScreen.classList.remove('hidden');
-                refreshBoard();
                 screenFade.classList.remove('visible');
 
+                requestAnimationFrame(() => {
+                    refreshBoard();
+                });
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         gameScreen.classList.add('visible');

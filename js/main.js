@@ -1,3 +1,4 @@
+import { refreshBoard } from './board.js';
 const playComputerButton = document.querySelector('#play-computer');
 const loadingScreen = document.querySelector('#loading-screen');
 const screenFade = document.querySelector('#screen-fade');
@@ -48,6 +49,7 @@ playComputerButton.addEventListener('click', () => {
                 loadingScreen.classList.add('hidden');
 
                 gameScreen.classList.remove('hidden');
+                refreshBoard();
                 screenFade.classList.remove('visible');
 
                 requestAnimationFrame(() => {

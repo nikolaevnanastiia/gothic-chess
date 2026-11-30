@@ -223,3 +223,9 @@ window.addEventListener('resize', renderPossibleMoves);
 drawBoardGrid();
 
 window.addEventListener('resize', drawBoardGrid);
+
+export const refreshBoard = () => {
+    drawBoardGrid();
+    renderPieces();
+    renderPossibleMoves();
+};

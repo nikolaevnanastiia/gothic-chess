@@ -1,4 +1,6 @@
 import { refreshBoard } from './board.js';
+import { resetClock, startClock } from './clock.js';
+
 const playComputerButton = document.querySelector('#play-computer');
 const loadingScreen = document.querySelector('#loading-screen');
 const screenFade = document.querySelector('#screen-fade');
@@ -52,7 +54,9 @@ playComputerButton.addEventListener('click', () => {
                 screenFade.classList.remove('visible');
 
                 requestAnimationFrame(() => {
+                    resetClock(localStorage.getItem('chessTime') ?? '1200');
                     refreshBoard();
+                    startClock('white');
                 });
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
@@ -84,15 +88,6 @@ document.addEventListener('keydown', (event) => {
 });
 const savedTime = localStorage.getItem('chessTime') ?? '1200';
 
-const updateTimeDisplay = (seconds) => {
-    const time = Number(seconds) === 0
-        ? '∞'
-        : `${String(Math.floor(Number(seconds) / 60)).padStart(2, '0')}:00`;
-
-    document.querySelector('#black-time').textContent = time;
-    document.querySelector('#white-time').textContent = time;
-};
-
 timeOptions.forEach((option) => {
     option.classList.toggle('selected', option.dataset.time === savedTime);
 
@@ -105,8 +100,8 @@ timeOptions.forEach((option) => {
             button.classList.toggle('selected', button === option);
         });
 
-        updateTimeDisplay(selectedTime);
+        resetClock(selectedTime);
     });
 });
 
-updateTimeDisplay(savedTime);
+resetClock(savedTime);

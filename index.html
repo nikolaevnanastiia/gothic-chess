@@ -59,11 +59,13 @@
                             <div class="game-clock">
                                 <span class="clock-time" id="black-time">20:00</span>
                                 <span class="clock-label">Black</span>
+                                <span class="clock-points">Points: <span id="black-points">0</span></span>
                             </div>
 
                             <div class="game-clock">
                                 <span class="clock-time" id="white-time">20:00</span>
                                 <span class="clock-label">White</span>
+                                <span class="clock-points">Points: <span id="white-points">0</span></span>
                             </div>
                         </div>
 
@@ -78,6 +80,9 @@
                                 <span id="current-turn">White</span>
                             </div>
                         </div>
+                        <button type="button" id="game-settings" aria-label="Game settings">
+                            <img src="./assets/ui/icons/settings.png" alt="">
+                        </button>
                     </div>
                 </div>
             </div>
@@ -109,6 +114,35 @@
             </div>
 
             <button type="button" id="close-settings">Back</button>
+        </div>
+    </div>
+    <div id="result-modal" class="settings-modal hidden">
+        <div class="settings-overlay"></div>
+
+        <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="result-title">
+
+            <h2 id="result-title">Victory</h2>
+            <h3 id="result-reason">Checkmate</h3>
+
+            <div class="result-score">
+                <span>White: <span id="result-white-points">0</span></span>
+                <span>Black: <span id="result-black-points">0</span></span>
+            </div>
+
+            <button type="button" id="result-menu">Main Menu</button>
+        </div>
+    </div>
+    <div id="exit-modal" class="settings-modal hidden">
+        <div class="settings-overlay"></div>
+
+        <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+            <h2 id="exit-title">Main Menu</h2>
+            <h3>Are you sure you want to leave the game?</h3>
+
+            <div class="exit-buttons">
+                <button type="button" id="confirm-exit">Yes</button>
+                <button type="button" id="cancel-exit">No</button>
+            </div>
         </div>
     </div>
     <div id="screen-fade"></div>

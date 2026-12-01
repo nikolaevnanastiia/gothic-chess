@@ -1,5 +1,6 @@
-import { createInitialPosition } from './game.js';
-import { getPossibleMoves } from './moves.js';
+import { createGame } from './game.js';
+import { startClock, stopClock, setTimeoutHandler } from './clock.js';
+import { getBestMove } from './ai.js';
 
 const board = document.querySelector('#chess-board');
 
@@ -99,8 +100,149 @@ const drawBoardGrid = () => {
     }
 };
 
-const pieces = createInitialPosition();
+let game = createGame();
+const moveCount = document.querySelector('#move-count');
+const currentTurn = document.querySelector('#current-turn');
+const resultModal = document.querySelector('#result-modal');
+const resultTitle = document.querySelector('#result-title');
+const resultReason = document.querySelector('#result-reason');
+const resultWhitePoints = document.querySelector('#result-white-points');
+const resultBlackPoints = document.querySelector('#result-black-points');
+const resultMenu = document.querySelector('#result-menu');
+const gameSettings = document.querySelector('#game-settings');
+const exitModal = document.querySelector('#exit-modal');
+const confirmExit = document.querySelector('#confirm-exit');
+const cancelExit = document.querySelector('#cancel-exit');
+const whitePoints = document.querySelector('#white-points');
+const blackPoints = document.querySelector('#black-points');
+
+const updateGameInfo = () => {
+    moveCount.textContent = String(game.moveNumber).padStart(2, '0');
+
+    currentTurn.textContent = game.turn === 'white'
+        ? 'White'
+        : 'Black';
+    whitePoints.textContent = game.scores.white;
+    blackPoints.textContent = game.scores.black;
+};
 let selectedPiece = null;
+const showGameResult = () => {
+    if (game.status === 'playing') {
+        return;
+    }
+
+    stopClock();
+    selectedPiece = null;
+
+    resultTitle.textContent = game.winner === null
+        ? 'Draw'
+        : game.winner === 'white'
+            ? 'Victory'
+            : 'Defeat';
+
+    const reasons = {
+        checkmate: 'Checkmate',
+        stalemate: 'Stalemate',
+        timeout: 'Time Is Up',
+    };
+
+    resultReason.textContent = reasons[game.status];
+
+    resultWhitePoints.textContent = game.scores.white;
+    resultBlackPoints.textContent = game.scores.black;
+
+    resultModal.classList.remove('hidden');
+};
+setTimeoutHandler(() => {
+    game.endByTimeout();
+    showGameResult();
+});
+
+let computerThinking = false;
+
+resultMenu.addEventListener('click', () => {
+    stopClock();
+
+    resultModal.classList.add('hidden');
+
+    game = createGame();
+    selectedPiece = null;
+    computerThinking = false;
+
+    document.querySelector('#game-screen').classList.add('hidden');
+    document.querySelector('#main-menu').classList.remove('hidden');
+
+    renderPieces();
+    renderPossibleMoves();
+    updateGameInfo();
+});
+gameSettings.addEventListener('click', () => {
+    if (game.status !== 'playing') {
+        return;
+    }
+
+    stopClock();
+    exitModal.classList.remove('hidden');
+});
+
+cancelExit.addEventListener('click', () => {
+    exitModal.classList.add('hidden');
+    startClock(game.turn);
+    if (game.turn === 'black' && !computerThinking) {
+    makeComputerMove();
+}
+});
+
+confirmExit.addEventListener('click', () => {
+    stopClock();
+
+    exitModal.classList.add('hidden');
+
+    game = createGame();
+    selectedPiece = null;
+    computerThinking = false;
+
+    document.querySelector('#game-screen').classList.add('hidden');
+    document.querySelector('#main-menu').classList.remove('hidden');
+
+    renderPieces();
+    renderPossibleMoves();
+    updateGameInfo();
+});
+
+const makeComputerMove = () => {
+    if (game.turn !== 'black' || game.status !== 'playing') {
+        return;
+    }
+
+    computerThinking = true;
+
+    setTimeout(() => {
+    if (game.status !== 'playing' || !exitModal.classList.contains('hidden')) {
+        computerThinking = false;
+        return;
+    }
+
+        const bestMove = getBestMove(game);
+
+        if (bestMove) {
+            game.move(bestMove.piece, bestMove.move);
+        }
+
+        computerThinking = false;
+        selectedPiece = null;
+
+        renderPieces();
+        renderPossibleMoves();
+        updateGameInfo();
+
+        if (game.status === 'playing') {
+            startClock(game.turn);
+        } else {
+            showGameResult();
+        }
+        }, 2000 + Math.random() * 2000);
+};
 const movesLayer = document.createElement('div');
 movesLayer.className = 'moves-layer';
 board.append(movesLayer);
@@ -123,7 +265,7 @@ const renderPieces = () => {
     const offsetX = (width - imageWidth * scale) / 2;
     const offsetY = (height - imageHeight * scale) / 2;
 
-    pieces.forEach((piece) => {
+    game.pieces.forEach((piece) => {
         const topLeft = getPoint(piece.row, piece.col);
         const topRight = getPoint(piece.row, piece.col + 1);
         const bottomLeft = getPoint(piece.row + 1, piece.col);
@@ -145,18 +287,40 @@ const renderPieces = () => {
         image.src = `./assets/pieces/${piece.color}/${piece.type}.png`;
         image.alt = `${piece.color} ${piece.type}`;
         image.className = 'chess-piece';
+        image.style.zIndex = piece.row + 1;
         if (piece === selectedPiece) {
             image.classList.add('selected');
         }
 
         image.addEventListener('click', () => {
-            if (piece.color !== 'white') {
+            if (computerThinking || game.turn !== 'white') {
+                return;
+            }
+
+            if (selectedPiece && selectedPiece.color !== piece.color) {
+                if (game.move(selectedPiece, piece)) {
+                    selectedPiece = null;
+                    renderPieces();
+                    renderPossibleMoves();
+                    updateGameInfo();
+                    if (game.status === 'playing') {
+                        startClock(game.turn);
+                        makeComputerMove();
+                    } else {
+                        showGameResult();
+                    }
+                    return;
+                }
+            }
+
+            if (piece.color !== game.turn) {
                 return;
             }
 
             selectedPiece = selectedPiece === piece ? null : piece;
 
             renderPieces();
+            renderPossibleMoves();
         });
 
         image.style.left = `${centerX * scale + offsetX}px`;
@@ -177,7 +341,7 @@ const renderPossibleMoves = () => {
         return;
     }
 
-    const moves = getPossibleMoves(selectedPiece, pieces);
+    const moves = game.getMoves(selectedPiece);
 
     const width = board.clientWidth;
     const height = board.clientHeight;
@@ -206,6 +370,27 @@ const renderPossibleMoves = () => {
 
         const marker = document.createElement('div');
         marker.className = 'move-marker';
+        marker.style.pointerEvents = 'auto';
+        marker.style.cursor = 'pointer';
+
+        marker.addEventListener('click', () => {
+            if (computerThinking || game.turn !== 'white') {
+                return;
+            }
+
+            if (game.move(selectedPiece, { row, col })) {
+                selectedPiece = null;
+                renderPieces();
+                renderPossibleMoves();
+                updateGameInfo();
+                if (game.status === 'playing') {
+                    startClock(game.turn);
+                    makeComputerMove();
+                } else {
+                    showGameResult();
+                }
+            }
+        });
 
         marker.style.left = `${centerX * scale + offsetX}px`;
         marker.style.top = `${centerY * scale + offsetY}px`;
@@ -228,4 +413,5 @@ export const refreshBoard = () => {
     drawBoardGrid();
     renderPieces();
     renderPossibleMoves();
+    updateGameInfo();
 };

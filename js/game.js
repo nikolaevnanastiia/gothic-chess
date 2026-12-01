@@ -1,3 +1,9 @@
+import {
+    applyMove,
+    getPossibleMoves,
+    hasLegalMoves,
+    isInCheck,
+} from './moves.js';
 
 const backRank = [
     'rook',
@@ -9,6 +15,14 @@ const backRank = [
     'knight',
     'rook',
 ];
+const pieceValues = {
+    pawn: 1,
+    knight: 3,
+    bishop: 3,
+    rook: 5,
+    queen: 9,
+    king: 0,
+};
 
 export const createInitialPosition = () => {
     const pieces = [];
@@ -47,3 +61,125 @@ export const createInitialPosition = () => {
 
     return pieces;
 };
+
+export const createGame = () => {
+    let pieces = createInitialPosition();
+    let turn = 'white';
+    let enPassant = null;
+    let moveNumber = 1;
+    let status = 'playing';
+    let winner = null;
+    let scores = {
+        white: 0,
+        black: 0,
+    };
+
+    return {
+        get pieces() {
+            return pieces;
+        },
+
+        get turn() {
+            return turn;
+        },
+
+        get moveNumber() {
+            return moveNumber;
+        },
+
+        get status() {
+            return status;
+        },
+        get winner() {
+            return winner;
+        },
+        get scores() {
+            return { ...scores };
+        },
+        endByTimeout() {
+            if (status !== 'playing') {
+                return;
+            }
+
+            status = 'timeout';
+
+            if (scores.white > scores.black) {
+                winner = 'white';
+            } else if (scores.black > scores.white) {
+                winner = 'black';
+            } else {
+                winner = null;
+            }
+        },
+
+        getMoves(piece) {
+            if (!piece || piece.color !== turn || status !== 'playing') {
+                return [];
+            }
+
+            return getPossibleMoves(piece, pieces, enPassant);
+        },
+
+        move(piece, destination) {
+            const move = this.getMoves(piece).find(
+                (item) => item.row === destination.row
+                    && item.col === destination.col
+            );
+
+            if (!move) {
+                return false;
+            }
+            let capturedPiece = pieces.find(
+                (item) => item.row === move.row
+                    && item.col === move.col
+                    && item.color !== piece.color
+            );
+
+            if (
+                !capturedPiece
+                && piece.type === 'pawn'
+                && move.col !== piece.col
+            ) {
+                capturedPiece = pieces.find(
+                    (item) => item.row === piece.row
+                        && item.col === move.col
+                        && item.color !== piece.color
+                        && item.type === 'pawn'
+                );
+            }
+
+            if (capturedPiece) {
+                scores[piece.color] += pieceValues[capturedPiece.type];
+            }
+
+            pieces = applyMove(pieces, piece, move);
+
+            enPassant = piece.type === 'pawn'
+                && Math.abs(move.row - piece.row) === 2
+                ? {
+                    row: (piece.row + move.row) / 2,
+                    col: piece.col,
+                }
+                : null;
+
+            turn = turn === 'white' ? 'black' : 'white';
+
+            if (turn === 'white') {
+                moveNumber++;
+            }
+
+            if (!hasLegalMoves(pieces, turn, enPassant)) {
+                status = isInCheck(pieces, turn)
+                    ? 'checkmate'
+                    : 'stalemate';
+
+                if (status === 'checkmate') {
+                    winner = turn === 'white' ? 'black' : 'white';
+                }
+            }
+
+            return true;
+        },
+    };
+};
+

@@ -30,7 +30,7 @@ export const createInitialPosition = () => {
     for (let col = 0; col < 8; col++) {
         pieces.push({
             type: backRank[col],
-            color: 'black',
+            color: 'white',
             row: 0,
             col,
             flipped: backRank[col] === 'knight' && col === 6,
@@ -38,21 +38,21 @@ export const createInitialPosition = () => {
 
         pieces.push({
             type: 'pawn',
-            color: 'black',
+            color: 'white',
             row: 1,
             col,
         });
 
         pieces.push({
             type: 'pawn',
-            color: 'white',
+            color: 'black',
             row: 6,
             col,
         });
 
         pieces.push({
             type: backRank[col],
-            color: 'white',
+            color: 'black',
             row: 7,
             col,
             flipped: backRank[col] === 'knight' && col === 6,

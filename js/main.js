@@ -1,4 +1,4 @@
-import { refreshBoard } from './board.js';
+import { refreshBoard, startComputerGame } from './board.js';
 import { resetClock, startClock } from './clock.js';
 
 const playComputerButton = document.querySelector('#play-computer');
@@ -57,6 +57,7 @@ playComputerButton.addEventListener('click', () => {
                     resetClock(localStorage.getItem('chessTime') ?? '1200');
                     refreshBoard();
                     startClock('white');
+                    startComputerGame();
                 });
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {

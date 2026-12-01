@@ -136,7 +136,7 @@ const showGameResult = () => {
 
     resultTitle.textContent = game.winner === null
         ? 'Draw'
-        : game.winner === 'white'
+        : game.winner === 'black'
             ? 'Victory'
             : 'Defeat';
 
@@ -159,9 +159,10 @@ setTimeoutHandler(() => {
 });
 
 let computerThinking = false;
-
+let computerTimerId = null;
 resultMenu.addEventListener('click', () => {
     stopClock();
+    cancelComputerMove();
 
     resultModal.classList.add('hidden');
 
@@ -182,19 +183,22 @@ gameSettings.addEventListener('click', () => {
     }
 
     stopClock();
+    cancelComputerMove();
+    
     exitModal.classList.remove('hidden');
 });
 
 cancelExit.addEventListener('click', () => {
     exitModal.classList.add('hidden');
     startClock(game.turn);
-    if (game.turn === 'black' && !computerThinking) {
+    if (game.turn === 'white' && !computerThinking) {
     makeComputerMove();
 }
 });
 
 confirmExit.addEventListener('click', () => {
     stopClock();
+    cancelComputerMove();
 
     exitModal.classList.add('hidden');
 
@@ -211,17 +215,26 @@ confirmExit.addEventListener('click', () => {
 });
 
 const makeComputerMove = () => {
-    if (game.turn !== 'black' || game.status !== 'playing') {
+    if (game.turn !== 'white'
+        || game.status !== 'playing'
+        || computerThinking
+        || !exitModal.classList.contains('hidden')) {
         return;
     }
 
     computerThinking = true;
 
-    setTimeout(() => {
-    if (game.status !== 'playing' || !exitModal.classList.contains('hidden')) {
-        computerThinking = false;
-        return;
-    }
+    const currentGame = game;
+
+    computerTimerId = setTimeout(() => {
+        computerTimerId = null;
+
+        if (game !== currentGame
+            || game.status !== 'playing'
+            || !exitModal.classList.contains('hidden')) {
+            computerThinking = false;
+            return;
+        }
 
         const bestMove = getBestMove(game);
 
@@ -241,7 +254,15 @@ const makeComputerMove = () => {
         } else {
             showGameResult();
         }
-        }, 2000 + Math.random() * 2000);
+    }, 2000 + Math.random() * 2000);
+};
+const cancelComputerMove = () => {
+    if (computerTimerId !== null) {
+        clearTimeout(computerTimerId);
+        computerTimerId = null;
+    }
+
+    computerThinking = false;
 };
 const movesLayer = document.createElement('div');
 movesLayer.className = 'moves-layer';
@@ -293,7 +314,7 @@ const renderPieces = () => {
         }
 
         image.addEventListener('click', () => {
-            if (computerThinking || game.turn !== 'white') {
+            if (computerThinking || game.turn !== 'black') {
                 return;
             }
 
@@ -374,7 +395,7 @@ const renderPossibleMoves = () => {
         marker.style.cursor = 'pointer';
 
         marker.addEventListener('click', () => {
-            if (computerThinking || game.turn !== 'white') {
+            if (computerThinking || game.turn !== 'black') {
                 return;
             }
 
@@ -414,4 +435,9 @@ export const refreshBoard = () => {
     renderPieces();
     renderPossibleMoves();
     updateGameInfo();
+};
+export const startComputerGame = () => {
+    if (game.turn === 'white' && game.status === 'playing') {
+        makeComputerMove();
+    }
 };

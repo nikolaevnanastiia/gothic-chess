@@ -16,7 +16,7 @@ const evaluatePosition = (pieces) => {
     return pieces.reduce((score, piece) => {
         const value = pieceValues[piece.type];
 
-        return piece.color === 'black'
+        return piece.color === 'white'
             ? score + value
             : score - value;
     }, 0);
@@ -34,7 +34,7 @@ const getAllMoves = (pieces, color) => {
 };
 
 const minimax = (pieces, depth, alpha, beta, maximizing) => {
-    const color = maximizing ? 'black' : 'white';
+    const color = maximizing ? 'white' : 'black';
     const moves = getAllMoves(pieces, color);
 
     if (moves.length === 0) {
@@ -85,12 +85,12 @@ const minimax = (pieces, depth, alpha, beta, maximizing) => {
 };
 
 export const getBestMove = (game) => {
-    if (game.turn !== 'black' || game.status !== 'playing') {
+    if (game.turn !== 'white' || game.status !== 'playing') {
         return null;
     }
 
     const moves = game.pieces
-        .filter((piece) => piece.color === 'black')
+        .filter((piece) => piece.color === 'white')
         .flatMap((piece) =>
             game.getMoves(piece).map((move) => ({ piece, move }))
         );

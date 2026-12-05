@@ -2,7 +2,7 @@
 const blackTime = document.querySelector('#black-time');
 const whiteTime = document.querySelector('#white-time');
 
-const initialTime = Number(localStorage.getItem('chessTime') ?? '1200');
+const initialTime = Number(localStorage.getItem('chessTime') ?? '0');
 
 let remaining = {
     white: initialTime,
@@ -29,7 +29,7 @@ const formatTime = (seconds) => {
 };
 
 const renderClock = () => {
-    const unlimited = Number(localStorage.getItem('chessTime') ?? '1200') === 0;
+    const unlimited = Number(localStorage.getItem('chessTime') ?? '0') === 0;
 
     whiteTime.textContent = unlimited ? '∞' : formatTime(remaining.white);
     blackTime.textContent = unlimited ? '∞' : formatTime(remaining.black);
@@ -49,7 +49,7 @@ export const resetClock = (seconds) => {
 };
 
 export const startClock = (color) => {
-    if (Number(localStorage.getItem('chessTime') ?? '1200') === 0) {
+    if (Number(localStorage.getItem('chessTime') ?? '0') === 0) {
         return;
     }
 

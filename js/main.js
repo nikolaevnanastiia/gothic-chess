@@ -2,6 +2,9 @@ import { refreshBoard, startComputerGame } from './board.js';
 import { resetClock, startClock } from './clock.js';
 
 const playComputerButton = document.querySelector('#play-computer');
+const startGameModal = document.querySelector('#start-game-modal');
+const playAsWhiteButton = document.querySelector('#play-as-white');
+const goToSettingsButton = document.querySelector('#go-to-settings');
 const loadingScreen = document.querySelector('#loading-screen');
 const screenFade = document.querySelector('#screen-fade');
 const loadingQuote = document.querySelector('.loading-quote');
@@ -12,7 +15,8 @@ const closeSettingsButton = document.querySelector('#close-settings');
 const settingsOverlay = document.querySelector('.settings-overlay');
 const timeOptions = document.querySelectorAll('.time-option');
 
-playComputerButton.addEventListener('click', () => {
+const startGame = () => {
+    startGameModal.classList.add('hidden');
     screenFade.classList.add('visible');
 
     setTimeout(() => {
@@ -54,7 +58,7 @@ playComputerButton.addEventListener('click', () => {
                 screenFade.classList.remove('visible');
 
                 requestAnimationFrame(() => {
-                    resetClock(localStorage.getItem('chessTime') ?? '1200');
+                    resetClock(localStorage.getItem('chessTime') ?? '0');
                     refreshBoard();
                     startClock('white');
                     startComputerGame();
@@ -69,6 +73,20 @@ playComputerButton.addEventListener('click', () => {
         }, 8500);
 
     }, 2000);
+};
+
+playComputerButton.addEventListener('click', () => {
+    startGameModal.classList.remove('hidden');
+});
+
+playAsWhiteButton.addEventListener('click', () => {
+    localStorage.setItem('chessTime', '0');
+    startGame();
+});
+
+goToSettingsButton.addEventListener('click', () => {
+    startGameModal.classList.add('hidden');
+    settingsModal.classList.remove('hidden');
 });
 settingsButton.addEventListener('click', () => {
     settingsModal.classList.remove('hidden');
@@ -87,7 +105,7 @@ document.addEventListener('keydown', (event) => {
         closeSettings();
     }
 });
-const savedTime = localStorage.getItem('chessTime') ?? '1200';
+const savedTime = localStorage.getItem('chessTime') ?? '0';
 
 timeOptions.forEach((option) => {
     option.classList.toggle('selected', option.dataset.time === savedTime);

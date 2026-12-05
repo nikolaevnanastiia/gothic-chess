@@ -14,6 +14,8 @@ const getCellPosition = (row, col) => ({
 });
 
 let game = createGame();
+const playerColor = 'white';
+const computerColor = playerColor === 'white' ? 'black' : 'white';
 const moveCount = document.querySelector('#move-count');
 const currentTurn = document.querySelector('#current-turn');
 const resultModal = document.querySelector('#result-modal');
@@ -48,10 +50,10 @@ const showGameResult = () => {
     selectedPiece = null;
 
     resultTitle.textContent = game.winner === null
-        ? 'Draw'
-        : game.winner === 'black'
-            ? 'Victory'
-            : 'Defeat';
+    ? 'Draw'
+    : game.winner === playerColor
+        ? 'Victory'
+        : 'Defeat';
 
     const reasons = {
         checkmate: 'Checkmate',
@@ -66,8 +68,8 @@ const showGameResult = () => {
 
     resultModal.classList.remove('hidden');
 };
-setTimeoutHandler(() => {
-    game.endByTimeout();
+setTimeoutHandler((expiredColor) => {
+    game.endByTimeout(expiredColor);
     showGameResult();
 });
 
@@ -104,7 +106,7 @@ gameSettings.addEventListener('click', () => {
 cancelExit.addEventListener('click', () => {
     exitModal.classList.add('hidden');
     startClock(game.turn);
-    if (game.turn === 'white' && !computerThinking) {
+    if (game.turn === computerColor && !computerThinking) {
         makeComputerMove();
     }
 });
@@ -128,7 +130,7 @@ confirmExit.addEventListener('click', () => {
 });
 
 const makeComputerMove = () => {
-    if (game.turn !== 'white'
+    if (game.turn !== computerColor
         || game.status !== 'playing'
         || computerThinking
         || !exitModal.classList.contains('hidden')) {
@@ -149,7 +151,7 @@ const makeComputerMove = () => {
             return;
         }
 
-        const bestMove = getBestMove(game);
+        const bestMove = getBestMove(game, computerColor);
 
         if (bestMove) {
             game.move(bestMove.piece, bestMove.move);
@@ -202,9 +204,7 @@ const renderPieces = () => {
         }
 
         image.addEventListener('click', () => {
-            if (computerThinking || game.turn !== 'black') {
-                return;
-            }
+            if (computerThinking || game.turn !== playerColor) return;
 
             if (selectedPiece && selectedPiece.color !== piece.color) {
                 if (game.move(selectedPiece, piece)) {
@@ -222,9 +222,7 @@ const renderPieces = () => {
                 }
             }
 
-            if (piece.color !== game.turn) {
-                return;
-            }
+            if (piece.color !== playerColor || piece.color !== game.turn) return;
 
             selectedPiece = selectedPiece === piece ? null : piece;
 
@@ -262,7 +260,7 @@ const renderPossibleMoves = () => {
         marker.style.cursor = 'pointer';
 
         marker.addEventListener('click', () => {
-            if (computerThinking || game.turn !== 'black') {
+            if (computerThinking || game.turn !== playerColor) {
                 return;
             }
 
@@ -300,7 +298,7 @@ export const refreshBoard = () => {
     updateGameInfo();
 };
 export const startComputerGame = () => {
-    if (game.turn === 'white' && game.status === 'playing') {
+    if (game.turn === computerColor && game.status === 'playing') {
         makeComputerMove();
     }
 };

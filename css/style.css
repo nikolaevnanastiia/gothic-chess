@@ -713,3 +713,38 @@ body {
         filter: brightness(1.25);
     }
 }
+/* Start Game Modal */
+
+#start-game-modal .settings-panel {
+    min-height: 456px;
+    box-sizing: border-box;
+}
+
+#start-game-modal .settings-panel h3 {
+    margin-bottom: 30px;
+}
+
+.start-game-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.start-game-actions button {
+    width: 100%;
+    padding: 14px 22px;
+
+    border: 1px solid #ab5b3f;
+    background: rgba(20, 8, 17, 0.65);
+
+    color: #fecaa4;
+    font: 22px Georgia, serif;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.start-game-actions button:hover {
+    border-color: #fecaa4;
+    background: rgba(171, 91, 63, 0.25);
+}

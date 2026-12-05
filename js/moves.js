@@ -45,8 +45,8 @@ const getBasicMoves = (piece, pieces) => {
 
     switch (piece.type) {
         case 'pawn': {
-            const direction = piece.color === 'white' ? 1 : -1;
-            const startRow = piece.color === 'white' ? 1 : 6;
+            const direction = piece.color === 'white' ? -1 : 1;
+            const startRow = piece.color === 'white' ? 6 : 1;
             const nextRow = piece.row + direction;
 
             if (isInsideBoard(nextRow, piece.col)
@@ -144,7 +144,7 @@ const isSquareAttacked = (pieces, row, col, byColor) => (
         }
 
         if (piece.type === 'pawn') {
-            const direction = piece.color === 'white' ? 1 : -1;
+            const direction = piece.color === 'white' ? -1 : 1;
 
             return piece.row + direction === row
                 && Math.abs(piece.col - col) === 1;

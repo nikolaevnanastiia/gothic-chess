@@ -84,18 +84,18 @@ const minimax = (pieces, depth, alpha, beta, maximizing) => {
     return bestScore;
 };
 
-export const getBestMove = (game) => {
-    if (game.turn !== 'white' || game.status !== 'playing') {
+export const getBestMove = (game, computerColor = 'black') => {
+    if (game.turn !== computerColor || game.status !== 'playing') {
         return null;
     }
 
     const moves = game.pieces
-        .filter((piece) => piece.color === 'white')
+        .filter((piece) => piece.color === computerColor)
         .flatMap((piece) =>
             game.getMoves(piece).map((move) => ({ piece, move }))
         );
 
-    let bestScore = -Infinity;
+    let bestScore = computerColor === 'white' ? -Infinity : Infinity;
     let bestMoves = [];
 
     for (const { piece, move } of moves) {
@@ -106,10 +106,14 @@ export const getBestMove = (game) => {
             SEARCH_DEPTH - 1,
             -Infinity,
             Infinity,
-            false
+            computerColor === 'black'
         );
 
-        if (score > bestScore) {
+        const isBetter = computerColor === 'white'
+            ? score > bestScore
+            : score < bestScore;
+
+        if (isBetter) {
             bestScore = score;
             bestMoves = [{ piece, move }];
         } else if (score === bestScore) {

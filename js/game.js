@@ -30,7 +30,7 @@ export const createInitialPosition = () => {
     for (let col = 0; col < 8; col++) {
         pieces.push({
             type: backRank[col],
-            color: 'white',
+            color: 'black',
             row: 0,
             col,
             flipped: backRank[col] === 'knight' && col === 6,
@@ -38,21 +38,21 @@ export const createInitialPosition = () => {
 
         pieces.push({
             type: 'pawn',
-            color: 'white',
+            color: 'black',
             row: 1,
             col,
         });
 
         pieces.push({
             type: 'pawn',
-            color: 'black',
+            color: 'white',
             row: 6,
             col,
         });
 
         pieces.push({
             type: backRank[col],
-            color: 'black',
+            color: 'white',
             row: 7,
             col,
             flipped: backRank[col] === 'knight' && col === 6,
@@ -60,6 +60,29 @@ export const createInitialPosition = () => {
     }
 
     return pieces;
+};
+const hasMatingMaterial = (pieces, color) => {
+    const ownPieces = pieces.filter(
+        (piece) => piece.color === color && piece.type !== 'king'
+    );
+
+    if (ownPieces.length === 0) {
+        return false;
+    }
+
+    const opponentPieces = pieces.filter(
+        (piece) => piece.color !== color && piece.type !== 'king'
+    );
+
+    if (
+        opponentPieces.length === 0
+        && ownPieces.length === 1
+        && ['bishop', 'knight'].includes(ownPieces[0].type)
+    ) {
+        return false;
+    }
+
+    return true;
 };
 
 export const createGame = () => {
@@ -96,21 +119,24 @@ export const createGame = () => {
         get scores() {
             return { ...scores };
         },
-        endByTimeout() {
+        endByTimeout(expiredColor) {
             if (status !== 'playing') {
                 return;
             }
 
+            if (expiredColor !== 'white' && expiredColor !== 'black') {
+                return;
+            }
+
+            const opponentColor = expiredColor === 'white' ? 'black' : 'white';
+
             status = 'timeout';
 
-            if (scores.white > scores.black) {
-                winner = 'white';
-            } else if (scores.black > scores.white) {
-                winner = 'black';
-            } else {
-                winner = null;
-            }
+            winner = hasMatingMaterial(pieces, opponentColor)
+                ? opponentColor
+                : null;
         },
+    
 
         getMoves(piece) {
             if (!piece || piece.color !== turn || status !== 'playing') {
@@ -120,66 +146,66 @@ export const createGame = () => {
             return getPossibleMoves(piece, pieces, enPassant);
         },
 
-        move(piece, destination) {
-            const move = this.getMoves(piece).find(
-                (item) => item.row === destination.row
-                    && item.col === destination.col
-            );
+    move(piece, destination) {
+        const move = this.getMoves(piece).find(
+            (item) => item.row === destination.row
+                && item.col === destination.col
+        );
 
-            if (!move) {
-                return false;
-            }
-            let capturedPiece = pieces.find(
-                (item) => item.row === move.row
+        if (!move) {
+            return false;
+        }
+        let capturedPiece = pieces.find(
+            (item) => item.row === move.row
+                && item.col === move.col
+                && item.color !== piece.color
+        );
+
+        if (
+            !capturedPiece
+            && piece.type === 'pawn'
+            && move.col !== piece.col
+        ) {
+            capturedPiece = pieces.find(
+                (item) => item.row === piece.row
                     && item.col === move.col
                     && item.color !== piece.color
+                    && item.type === 'pawn'
             );
+        }
 
-            if (
-                !capturedPiece
-                && piece.type === 'pawn'
-                && move.col !== piece.col
-            ) {
-                capturedPiece = pieces.find(
-                    (item) => item.row === piece.row
-                        && item.col === move.col
-                        && item.color !== piece.color
-                        && item.type === 'pawn'
-                );
+        if (capturedPiece) {
+            scores[piece.color] += pieceValues[capturedPiece.type];
+        }
+
+        pieces = applyMove(pieces, piece, move);
+
+        enPassant = piece.type === 'pawn'
+            && Math.abs(move.row - piece.row) === 2
+            ? {
+                row: (piece.row + move.row) / 2,
+                col: piece.col,
             }
+            : null;
 
-            if (capturedPiece) {
-                scores[piece.color] += pieceValues[capturedPiece.type];
+        turn = turn === 'white' ? 'black' : 'white';
+
+        if (turn === 'white') {
+            moveNumber++;
+        }
+
+        if (!hasLegalMoves(pieces, turn, enPassant)) {
+            status = isInCheck(pieces, turn)
+                ? 'checkmate'
+                : 'stalemate';
+
+            if (status === 'checkmate') {
+                winner = turn === 'white' ? 'black' : 'white';
             }
+        }
 
-            pieces = applyMove(pieces, piece, move);
-
-            enPassant = piece.type === 'pawn'
-                && Math.abs(move.row - piece.row) === 2
-                ? {
-                    row: (piece.row + move.row) / 2,
-                    col: piece.col,
-                }
-                : null;
-
-            turn = turn === 'white' ? 'black' : 'white';
-
-            if (turn === 'white') {
-                moveNumber++;
-            }
-
-            if (!hasLegalMoves(pieces, turn, enPassant)) {
-                status = isInCheck(pieces, turn)
-                    ? 'checkmate'
-                    : 'stalemate';
-
-                if (status === 'checkmate') {
-                    winner = turn === 'white' ? 'black' : 'white';
-                }
-            }
-
-            return true;
-        },
+        return true;
+    },
     };
 };
 

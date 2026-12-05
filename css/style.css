@@ -634,10 +634,16 @@ body {
 }
 .board-cells {
     position: absolute;
-    left: 5.5%;
-    top: 5.5%;
-    width: 89%;
-    height: 89%;
+    left: 8.9%;
+    top: 8.7%;
+    width: 83%;
+    height: 82.2%;
+}
+.chess-board.flipped .board-cells {
+    left: 8.4%;
+    top: 8.6%;
+    width: 82.8%;
+    height: 82.8%;
 }
 
 /* Chess Pieces */

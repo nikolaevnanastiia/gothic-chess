@@ -814,3 +814,176 @@ body {
 .chess-board.flipped {
     background: none;
 }
+/* About Modal */
+
+.about-panel {
+    width: min(710px, 90vw);
+    height: 652px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 36px 48px 30px;
+}
+
+.about-panel #about-title {
+    margin: 0 0 8px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.about-subtitle {
+    margin: 0;
+    color: #c9a47e;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.about-divider {
+    width: 65%;
+    height: 1px;
+    margin: 24px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #ab5b3f,
+        #fecaa4,
+        #ab5b3f,
+        transparent
+    );
+}
+
+.about-section {
+    margin-bottom: 24px;
+}
+
+.about-panel .about-section h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.about-section p {
+    margin: 0;
+    color: #e0b99a;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.about-credits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.about-credits > span {
+    color: #c9a47e;
+    font-size: 15px;
+}
+
+.about-credits strong {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.about-credits small {
+    margin-top: 4px;
+    color: #c9a47e;
+    font-size: 13px;
+}
+
+.about-credits a {
+    margin-top: 10px;
+    color: #fecaa4;
+    font-size: 16px;
+    text-decoration: none;
+    border-bottom: 1px solid #ab5b3f;
+    transition: border-color 0.2s ease;
+}
+
+.about-credits a:hover {
+    border-color: #fecaa4;
+}
+
+#close-about {
+    margin-top: 26px;
+    padding: 10px 45px;
+    border: 1px solid #ab5b3f;
+    background: rgba(20, 8, 17, 0.65);
+    color: #fecaa4;
+    font: 20px Georgia, serif;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                background 0.2s ease;
+}
+
+#close-about:hover {
+    border-color: #fecaa4;
+    background: rgba(171, 91, 63, 0.25);
+}
+
+@media (max-width: 600px) {
+    .about-panel {
+        padding: 28px 24px;
+    }
+
+    .about-panel #about-title {
+        font-size: 28px;
+    }
+
+    .about-section p {
+        font-size: 15px;
+    }
+}
+/* Modal Close Button */
+
+#start-game-modal .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #c9a47e;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+#start-game-modal .modal-close:hover {
+    color: #fecaa4;
+    transform: scale(1.12);
+}
+
+#start-game-modal .modal-close:focus-visible {
+    outline: 1px solid #fecaa4;
+    outline-offset: 3px;
+}
+.about-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-section {
+    width: 100%;
+}
+
+.about-credits {
+    width: 100%;
+}

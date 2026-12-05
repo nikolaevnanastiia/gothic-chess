@@ -93,6 +93,10 @@
 
         <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="start-game-title">
 
+            <button id="close-start-game" class="modal-close" type="button" aria-label="Close">
+                &times;
+            </button>
+
             <h2 id="start-game-title">Play vs Computer</h2>
 
             <h3>
@@ -154,6 +158,51 @@
 
             <button type="button" id="close-settings">Back</button>
         </div>
+    </div>
+    <div id="about-modal" class="settings-modal hidden">
+        <div class="settings-overlay"></div>
+
+        <div class="settings-panel about-panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+
+            <h2 id="about-title">Gothic Chess</h2>
+            <p class="about-subtitle">A Fantasy Chess Experience</p>
+
+            <div class="about-divider"></div>
+
+            <div class="about-section">
+                <h3>About the Game</h3>
+                <p>
+                    Enter a gothic fantasy world where classic chess
+                    meets mythical creatures. Command your pieces,
+                    plan your strategy, and challenge your opponent
+                    in a battle of minds.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h3>How to Play</h3>
+                <p>
+                    Gothic Chess follows the traditional rules of chess.
+                    White moves first, and the goal is to checkmate
+                    your opponent's king.
+                </p>
+            </div>
+
+            <div class="about-divider"></div>
+
+            <div class="about-credits">
+                <span>Created by</span>
+                <strong>Anastasia Zakharchenko</strong>
+                <small>Made with HTML, CSS &amp; JavaScript</small>
+
+                <a href="https://github.com/nikolaevnanastiia/gothic-chess" target="_blank" rel="noopener noreferrer">
+                    View on GitHub
+                </a>
+            </div>
+
+            <button id="close-about" type="button">Back</button>
+        </div>
+
     </div>
     <div id="result-modal" class="settings-modal hidden">
         <div class="settings-overlay"></div>

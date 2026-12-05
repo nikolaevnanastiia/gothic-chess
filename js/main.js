@@ -3,6 +3,8 @@ import { resetClock, startClock } from './clock.js';
 
 const playComputerButton = document.querySelector('#play-computer');
 const startGameModal = document.querySelector('#start-game-modal');
+const closeStartGameButton = document.querySelector('#close-start-game');
+const startGameOverlay = startGameModal.querySelector('.settings-overlay');
 const playAsWhiteButton = document.querySelector('#play-as-white');
 const goToSettingsButton = document.querySelector('#go-to-settings');
 const startCustomGameButton = document.querySelector('#start-custom-game');
@@ -14,6 +16,10 @@ const settingsButton = document.querySelector('#settings');
 const settingsModal = document.querySelector('#settings-modal');
 const closeSettingsButton = document.querySelector('#close-settings');
 const settingsOverlay = document.querySelector('.settings-overlay');
+const aboutButton = document.querySelector('#about');
+const aboutModal = document.querySelector('#about-modal');
+const closeAboutButton = document.querySelector('#close-about');
+const aboutOverlay = aboutModal.querySelector('.settings-overlay');
 const timeOptions = document.querySelectorAll('.time-option');
 const colorOptions = document.querySelectorAll('.color-option');
 const savedColor = localStorage.getItem('chessPlayerColor') ?? 'white';
@@ -97,6 +103,12 @@ const startGame = () => {
 playComputerButton.addEventListener('click', () => {
     startGameModal.classList.remove('hidden');
 });
+const closeStartGame = () => {
+    startGameModal.classList.add('hidden');
+};
+
+closeStartGameButton.addEventListener('click', closeStartGame);
+startGameOverlay.addEventListener('click', closeStartGame);
 
 playAsWhiteButton.addEventListener('click', () => {
     localStorage.setItem('chessPlayerColor', 'white');
@@ -130,6 +142,16 @@ goToSettingsButton.addEventListener('click', () => {
 settingsButton.addEventListener('click', () => {
     settingsModal.classList.remove('hidden');
 });
+aboutButton.addEventListener('click', () => {
+    aboutModal.classList.remove('hidden');
+});
+
+const closeAbout = () => {
+    aboutModal.classList.add('hidden');
+};
+
+closeAboutButton.addEventListener('click', closeAbout);
+aboutOverlay.addEventListener('click', closeAbout);
 
 const closeSettings = () => {
     settingsModal.classList.add('hidden');
@@ -140,8 +162,20 @@ closeSettingsButton.addEventListener('click', closeSettings);
 settingsOverlay.addEventListener('click', closeSettings);
 
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !settingsModal.classList.contains('hidden')) {
+    if (event.key !== 'Escape') {
+        return;
+    }
+
+    if (!startGameModal.classList.contains('hidden')) {
+        closeStartGame();
+    }
+
+    if (!settingsModal.classList.contains('hidden')) {
         closeSettings();
+    }
+
+    if (!aboutModal.classList.contains('hidden')) {
+        closeAbout();
     }
 });
 const savedTime = localStorage.getItem('chessTime') ?? '0';

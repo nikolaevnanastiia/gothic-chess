@@ -247,7 +247,7 @@ body {
     inset: 0;
     z-index: 25;
 
-    background: url("../assets/backgrounds/game-screen.png") center / cover no-repeat;
+    background: url("../assets/backgrounds/game-background.png") center / cover no-repeat;
 
     opacity: 0;
     transition: opacity 2.5s ease;
@@ -620,8 +620,22 @@ body {
     position: absolute;
     z-index: 1;
 
-    inset: 0;
+    width: min(88vh, 68vw);
+    aspect-ratio: 1 / 1;
 
+    left: 50%;
+    top: calc(50% + 30px);
+    transform: translate(-50%, -50%);
+
+    background: url("../assets/backgrounds/chessboard.png")
+        center / contain no-repeat;
+}
+.board-cells {
+    position: absolute;
+    left: 5.5%;
+    top: 5.5%;
+    width: 89%;
+    height: 89%;
 }
 
 /* Chess Pieces */
@@ -636,7 +650,7 @@ body {
     position: absolute;
     display: block;
     object-fit: contain;
-    transform: translate(-50%, -100%);
+    transform: translate(-50%, -50%);
     user-select: none;
     -webkit-user-drag: none;
     pointer-events: auto;

@@ -550,7 +550,8 @@ body {
     background: rgba(171, 91, 63, 0.25);
 }
 
-#close-settings {
+#close-settings,
+#start-custom-game {
     margin-top: 30px;
     padding: 10px 35px;
 
@@ -562,7 +563,8 @@ body {
     cursor: pointer;
 }
 
-#close-settings:hover {
+#close-settings:hover,
+#start-custom-game:hover {
     border-color: #fecaa4;
 }
 /* Game Result */
@@ -747,4 +749,62 @@ body {
 .start-game-actions button:hover {
     border-color: #fecaa4;
     background: rgba(171, 91, 63, 0.25);
+}
+/* Player Color Selection */
+
+.color-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.color-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 14px 22px;
+
+    border: 1px solid #ab5b3f;
+    background: rgba(20, 8, 17, 0.65);
+
+    color: #fecaa4;
+    font: 22px Georgia, serif;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.color-option:hover {
+    border-color: #fecaa4;
+    background: rgba(171, 91, 63, 0.25);
+}
+
+.color-option.selected {
+    border-color: #fecaa4;
+    background: rgba(171, 91, 63, 0.3);
+}
+/* Board orientation */
+
+.chess-board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    background: url("../assets/backgrounds/chessboard.png")
+        center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+.chess-board.flipped::before {
+    transform: rotate(180deg);
+}
+
+.chess-board.flipped {
+    background: none;
 }

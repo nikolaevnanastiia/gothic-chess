@@ -1,10 +1,11 @@
-import { refreshBoard, startComputerGame } from './board.js';
+import { refreshBoard, startComputerGame, setPlayerColor } from './board.js';
 import { resetClock, startClock } from './clock.js';
 
 const playComputerButton = document.querySelector('#play-computer');
 const startGameModal = document.querySelector('#start-game-modal');
 const playAsWhiteButton = document.querySelector('#play-as-white');
 const goToSettingsButton = document.querySelector('#go-to-settings');
+const startCustomGameButton = document.querySelector('#start-custom-game');
 const loadingScreen = document.querySelector('#loading-screen');
 const screenFade = document.querySelector('#screen-fade');
 const loadingQuote = document.querySelector('.loading-quote');
@@ -14,8 +15,26 @@ const settingsModal = document.querySelector('#settings-modal');
 const closeSettingsButton = document.querySelector('#close-settings');
 const settingsOverlay = document.querySelector('.settings-overlay');
 const timeOptions = document.querySelectorAll('.time-option');
+const colorOptions = document.querySelectorAll('.color-option');
+const savedColor = localStorage.getItem('chessPlayerColor') ?? 'white';
 
+colorOptions.forEach((option) => {
+    option.classList.toggle(
+        'selected',
+        option.dataset.color === savedColor
+    );
+
+    option.addEventListener('click', () => {
+        colorOptions.forEach((button) => {
+            button.classList.toggle('selected', button === option);
+        });
+
+        localStorage.setItem('chessPlayerColor', option.dataset.color);
+    });
+});
 const startGame = () => {
+    const selectedColor = localStorage.getItem('chessPlayerColor') ?? 'white';
+    setPlayerColor(selectedColor);
     startGameModal.classList.add('hidden');
     screenFade.classList.add('visible');
 
@@ -80,7 +99,27 @@ playComputerButton.addEventListener('click', () => {
 });
 
 playAsWhiteButton.addEventListener('click', () => {
+    localStorage.setItem('chessPlayerColor', 'white');
     localStorage.setItem('chessTime', '0');
+
+    colorOptions.forEach((option) => {
+        option.classList.toggle(
+            'selected',
+            option.dataset.color === 'white'
+        );
+    });
+
+    timeOptions.forEach((option) => {
+        option.classList.toggle(
+            'selected',
+            option.dataset.time === '0'
+        );
+    });
+
+    startGame();
+});
+startCustomGameButton.addEventListener('click', () => {
+    settingsModal.classList.add('hidden');
     startGame();
 });
 

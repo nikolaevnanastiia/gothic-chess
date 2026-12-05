@@ -89,37 +89,47 @@
         </section>
     </main>
     <div id="start-game-modal" class="settings-modal hidden">
-    <div class="settings-overlay"></div>
+        <div class="settings-overlay"></div>
 
-    <div class="settings-panel"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="start-game-title">
+        <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="start-game-title">
 
-        <h2 id="start-game-title">Play vs Computer</h2>
+            <h2 id="start-game-title">Play vs Computer</h2>
 
-        <h3>
-            Customize your game in Settings or start
-            a standard game as White with no time limit.
-        </h3>
+            <h3>
+                Customize your game in Settings or start
+                a standard game as White with no time limit.
+            </h3>
 
-        <div class="start-game-actions">
-            <button id="play-as-white" type="button">
-                Play as White
-            </button>
+            <div class="start-game-actions">
+                <button id="play-as-white" type="button">
+                    Play as White
+                </button>
 
-            <button id="go-to-settings" type="button">
-                Go to Settings
-            </button>
+                <button id="go-to-settings" type="button">
+                    Go to Settings
+                </button>
+            </div>
         </div>
     </div>
-</div>
     <div id="settings-modal" class="settings-modal hidden">
         <div class="settings-overlay"></div>
 
         <div class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
 
             <h2 id="settings-title">Settings</h2>
+            <h3>Play As</h3>
+
+            <div class="color-options">
+                <button type="button" class="color-option selected" data-color="white">
+                    <span>White</span>
+                    <span>♔</span>
+                </button>
+
+                <button type="button" class="color-option" data-color="black">
+                    <span>Black</span>
+                    <span>♚</span>
+                </button>
+            </div>
             <h3>Time Control</h3>
 
             <div class="time-options">
@@ -138,6 +148,9 @@
                     <span>∞</span>
                 </button>
             </div>
+            <button id="start-custom-game" type="button">
+                Start Game
+            </button>
 
             <button type="button" id="close-settings">Back</button>
         </div>

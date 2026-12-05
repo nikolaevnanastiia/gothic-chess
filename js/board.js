@@ -8,14 +8,25 @@ const boardCells = document.createElement('div');
 boardCells.className = 'board-cells';
 board.append(boardCells);
 
-const getCellPosition = (row, col) => ({
-    x: (col + 0.5) * 12.5,
-    y: (row + 0.5) * 12.5,
-});
+const getCellPosition = (row, col) => {
+    const displayRow = playerColor === 'black' ? 7 - row : row;
+    const displayCol = playerColor === 'black' ? 7 - col : col;
+
+    return {
+        x: (displayCol + 0.5) * 12.5,
+        y: (displayRow + 0.5) * 12.5,
+    };
+};
 
 let game = createGame();
-const playerColor = 'white';
-const computerColor = playerColor === 'white' ? 'black' : 'white';
+let playerColor = 'white';
+let computerColor = 'black';
+
+export const setPlayerColor = (color) => {
+    playerColor = color === 'black' ? 'black' : 'white';
+    board.classList.toggle('flipped', playerColor === 'black');
+    computerColor = playerColor === 'white' ? 'black' : 'white';
+};
 const moveCount = document.querySelector('#move-count');
 const currentTurn = document.querySelector('#current-turn');
 const resultModal = document.querySelector('#result-modal');
@@ -50,10 +61,10 @@ const showGameResult = () => {
     selectedPiece = null;
 
     resultTitle.textContent = game.winner === null
-    ? 'Draw'
-    : game.winner === playerColor
-        ? 'Victory'
-        : 'Defeat';
+        ? 'Draw'
+        : game.winner === playerColor
+            ? 'Victory'
+            : 'Defeat';
 
     const reasons = {
         checkmate: 'Checkmate',
